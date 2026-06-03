@@ -1,0 +1,173 @@
+:root {
+  --bg: #f5f5fa;
+  --surface: #ffffff;
+  --surface2: #eeeef5;
+  --border: #dcdce8;
+  --text: #1a1a2e;
+  --text-muted: #6b6b8a;
+  --accent: #d63384;
+  --accent2: #6c5ce7;
+  --accent-soft: rgba(214,51,132,0.08);
+  --accent2-soft: rgba(108,92,231,0.08);
+  --green: #00a67e;
+  --orange: #e67e22;
+  --blue: #3b82f6;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease; }
+
+/* Section headers */
+.section-header { margin-bottom: 24px; text-align: center; }
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.section-subtitle { font-size: 14px; color: var(--text-muted); }
+.page-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin: 14px auto 0;
+  max-width: 640px;
+  text-align: center;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Badges */
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.badge-film { background: rgba(230,126,34,0.08); color: var(--orange); }
+.badge-book { background: rgba(0,166,126,0.08); color: var(--green); }
+.badge-trope { background: var(--accent2-soft); color: var(--accent2); }
+.badge-hero { background: var(--accent-soft); color: var(--accent); }
+.badge-audience { background: var(--surface2); color: var(--text-muted); }
+
+/* Example entries */
+.example-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 13px;
+}
+
+.example-entry:hover { background: var(--border); }
+
+.example-type {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.example-type.film { background: rgba(230,126,34,0.1); color: var(--orange); }
+.example-type.book { background: rgba(0,166,126,0.1); color: var(--green); }
+
+/* Back button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.back-btn:hover { color: var(--text); border-color: var(--accent); }
+
+/* Arch section */
+.arch-section { margin-bottom: 24px; }
+
+.arch-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* Entry poster (used in BookCoverImg) */
+.entry-poster {
+  width: 52px;
+  height: 78px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent2-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.entry-poster img {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.entry-poster-placeholder {
+  width: 52px;
+  height: 78px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent2-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main { padding: 20px 16px 60px; }
+}

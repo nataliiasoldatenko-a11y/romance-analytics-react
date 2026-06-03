@@ -1,0 +1,164 @@
+.wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 20px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* ── Corner ───────────────────────────────────────────────── */
+
+.cornerCell {
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 8px 6px;
+}
+
+.cornerLabel {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  line-height: 1.3;
+}
+
+/* ── Heroine column headers ───────────────────────────────── */
+
+.heroineHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 4px 8px;
+  text-align: center;
+  width: 72px;
+}
+
+.heroineHeader .headerName {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ── Hero row headers ─────────────────────────────────────── */
+
+.heroHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 4px;
+  width: 160px;
+}
+
+.heroHeader .headerName {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Active header highlight ──────────────────────────────── */
+
+.headerActive .headerName {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.headerIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Cells ────────────────────────────────────────────────── */
+
+.cell {
+  width: 72px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: rgba(214, 51, 132, calc(var(--intensity, 0) * 0.75));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s, box-shadow 0.12s;
+  border: 1.5px solid transparent;
+  position: relative;
+}
+
+.cell:hover {
+  transform: scale(1.08);
+  box-shadow: 0 2px 10px rgba(214, 51, 132, 0.25);
+  border-color: var(--accent);
+  z-index: 1;
+}
+
+.cellEmpty {
+  background: var(--surface2);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.cellEmpty:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.cellSelected {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 2px 10px rgba(214, 51, 132, 0.3) !important;
+  transform: scale(1.06);
+  z-index: 2;
+}
+
+.cellCount {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  line-height: 1;
+}
+
+/* Low-intensity cells: dark text instead of white */
+.cell[style*="--intensity: 0."] .cellCount {
+  color: var(--accent);
+  text-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .wrapper { padding: 14px 12px; }
+  .subtitle { display: none; }
+}

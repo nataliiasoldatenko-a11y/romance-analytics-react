@@ -1,0 +1,310 @@
+/* ── Character links in archetype card ── */
+.characterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.characterLink {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--accent2);
+  background: var(--accent2-soft);
+  color: var(--accent2);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.characterLink:hover {
+  background: var(--accent2);
+  color: white;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  width: fit-content;
+}
+
+.tab {
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--accent); color: white; }
+
+.archGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.archCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: var(--shadow);
+}
+
+.archCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.archCard.expanded {
+  grid-column: 1 / -1;
+  cursor: default;
+  border-color: var(--accent);
+}
+
+.archCard.expanded:hover {
+  transform: none;
+}
+
+.archCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.archIcon { font-size: 28px; }
+.archName { font-size: 18px; font-weight: 600; flex: 1; }
+
+.archCount {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.archDesc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.archMatchPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.archMatchPreviewLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.miniMatchTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent2-soft);
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--accent2);
+}
+
+.archExpanded {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.traitsList { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.traitTag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.speechPattern {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.8;
+  padding: 16px 20px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
+}
+
+.speechToggle {
+  display: block;
+  margin-top: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0;
+  transition: opacity 0.15s;
+}
+
+.speechToggle:hover { opacity: 0.7; }
+
+.subclassList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.subclassItem {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.subclassItem:hover { border-color: var(--accent); }
+.subclassItem.subExpanded { border-color: var(--accent); background: var(--surface); }
+.subclassName { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.subclassDesc { font-size: 13px; color: var(--text-muted); }
+.subclassCount { font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+.subclassEntries {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.matchCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent2-soft);
+  border: 1px solid rgba(108,92,231,0.15);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--accent2);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.matchCard:hover { background: var(--accent2); color: white; border-color: var(--accent2); }
+
+.matchCount {
+  margin-left: auto;
+  background: rgba(108,92,231,0.15);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.matchCard:hover .matchCount { background: rgba(255,255,255,0.2); }
+
+.exampleEntries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.noData { color: var(--text-muted); font-size: 13px; }
+
+/* ── Psychological profile ── */
+.profileGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.profileCard {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  border-left: 4px solid transparent;
+}
+
+.profileWound  { border-left-color: #a855f7; }
+.profileDesire { border-left-color: var(--accent); }
+.profileFear   { border-left-color: #64748b; }
+
+.profileLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.profileText {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Arc ── */
+.arcBox {
+  padding: 16px 20px;
+  background: var(--accent-soft);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.arcText {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin: 0;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .profileGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .archGrid { grid-template-columns: 1fr; }
+}

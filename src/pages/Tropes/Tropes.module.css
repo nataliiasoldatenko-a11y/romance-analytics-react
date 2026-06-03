@@ -1,0 +1,66 @@
+.tropeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.tropeCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: var(--shadow);
+}
+
+.tropeCard:hover { border-color: var(--accent2); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.tropeCard.expanded {
+  grid-column: 1 / -1;
+  cursor: default;
+  border-color: var(--accent2);
+}
+
+.tropeCard.expanded:hover { transform: none; }
+
+.tropeHeader { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.tropeIcon { font-size: 24px; }
+.tropeName { font-size: 18px; font-weight: 600; flex: 1; }
+
+.tropeCount {
+  background: var(--accent2-soft);
+  color: var(--accent2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tropeDesc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+.tropeExpanded {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.markersList { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.markerTag {
+  background: var(--accent2-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--accent2);
+}
+
+.exampleEntries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .tropeGrid { grid-template-columns: 1fr; }
+}
